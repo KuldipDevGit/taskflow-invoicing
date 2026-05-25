@@ -1,0 +1,38 @@
+# Build output
+bin/
+obj/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Rider
+.idea/
+*.DotSettings.user
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+appsettings.Development.json
+appsettings.Local.json
+*.env
+secrets.json
+
+# Logs
+*.log
+logs/
+
+# Test results
+TestResults/
+coverage.*
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
