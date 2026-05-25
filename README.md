@@ -1,8 +1,6 @@
 # TaskFlow Invoicing
 
-Multi-tenant SaaS for small-business invoicing. Built as the portfolio project for a .NET career switch (May–Oct 2026).
-
-Full project plan: see [`../CDP 2026 - 27/.claude/PROJECTS/project.md`](../CDP%202026%20-%2027/.claude/PROJECTS/project.md)
+Multi-tenant SaaS for small-business invoicing — clients, invoices, payments, recurring billing — built on .NET 10.
 
 ## Status
 
@@ -29,13 +27,33 @@ TaskFlow.sln
         └── Program.cs
 ```
 
+## Planned stack
+
+- **.NET 10** Web API, C# 13
+- **EF Core** + SQL Server / Azure SQL
+- **MediatR** (CQRS), **FluentValidation**, **AutoMapper**, **Serilog**
+- **JWT** auth + refresh tokens
+- **Hangfire** (background jobs), **Redis** (caching), **RabbitMQ** (async messaging)
+- **QuestPDF** (invoice PDFs), **SendGrid** (email), **Razorpay** (payments)
+- **Azure App Service**, **Key Vault**, **Application Insights**
+- **GitHub Actions** CI/CD, **Docker**
+- **xUnit + Moq + Testcontainers**, 80%+ coverage target
+
 ## Roadmap
 
-| Week | Deliverable |
-|------|-------------|
-| 1 | Domain entities sketch (this) |
-| 2 | LINQ playground with sample data |
-| 3 | SQL schema + sample queries |
-| 4 | First Web API: Auth + Clients CRUD |
+| Phase | Focus |
+|-------|-------|
+| Phase 1 | Core: tenant + user + clients + invoices CRUD, JWT auth |
+| Phase 2 | Clean Architecture refactor, CQRS, 80% test coverage |
+| Phase 3 | PDF generation, email, background jobs, Redis cache, payments |
+| Phase 4 | Deploy to Azure, CI/CD, frontend dashboard, docs polish |
 
-(Full 20-week roadmap in `project.md`.)
+## Key design choices (so far)
+
+- **Multi-tenancy:** shared DB + `TenantId` discriminator (EF Core global query filter)
+- **Domain entities:** required-field constructors, computed totals, state-machine-controlled invoice lifecycle
+- **PII safety:** `ToString()` exposes identifiers only; explicit `ToDebugString()` for diagnostics
+
+## License
+
+Private portfolio project — not yet licensed for reuse.
