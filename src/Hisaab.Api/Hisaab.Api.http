@@ -1,0 +1,7 @@
+@Hisaab.Api_HostAddress = http://localhost:5026
+
+### Health check
+GET {{Hisaab.Api_HostAddress}}/
+Accept: application/json
+
+###
